@@ -10,6 +10,15 @@ function scrollToSection(sectionId) {
     }
 }
 
+function setHeroHeight() {
+    const hero = document.querySelector('.hero');
+    hero.style.height = window.innerHeight + 'px';
+}
+
+// Run on load and resize
+window.addEventListener('load', setHeroHeight);
+window.addEventListener('resize', setHeroHeight);
+
 // Navbar scroll effect
 window.addEventListener('scroll', function() {
     const navbar = document.getElementById('navbar');

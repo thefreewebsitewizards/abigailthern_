@@ -142,7 +142,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -150,6 +151,8 @@ h1, h2, h3, h4, h5, h6 {
     background: linear-gradient(135deg, var(--sage-green) 0%, var(--forest-green) 100%);
     color: var(--white);
     text-align: center;
+    margin-bottom: 0;
+    z-index: 1; /* Add this to ensure proper stacking */
 }
 
 .hero-background {
@@ -164,21 +167,60 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-content {
-    z-index: 2;
-    max-width: 600px;
+    z-index: 3;
+    max-width: 700px;
+    position: relative;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Added this line */
+    text-align: center;
+    margin: 0 auto; /* Added this line */
+}
+
+.logo-container {
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.hero-logo-img {
+    max-width: 180px;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.7);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.hero-logo-img:hover {
+    transform: scale(1.05) rotate(3deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .brand-name {
-    font-size: 4rem;
-    margin-bottom: 1rem;
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
     font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--light-gray), var(--pastel-yellow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-top: 0.5rem;
 }
 
 .tagline {
     font-size: 1.3rem;
     margin-bottom: 2rem;
     opacity: 0.9;
+}
+
+.cta-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
 .cta-button {
@@ -201,10 +243,46 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 8px 25px rgba(0,0,0,0.2);
 }
 
+.primary-cta {
+    background: var(--forest-green);
+    color: var(--pastel-yellow);
+    transform-origin: center;
+    animation: pulse 2s infinite;
+}
+
+.secondary-cta {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.secondary-cta:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+}
+
 /* Products Section */
 .products {
-    padding: 5rem 0;
+    padding: 2rem 0;
     background: var(--light-gray);
+    margin-top: -1px; /* Keep this to eliminate any gap */
+    position: relative; /* Add this */
+    z-index: 2; /* Add this to ensure it appears above hero section */
 }
 
 .products-grid {
@@ -712,12 +790,27 @@ h1, h2, h3, h4, h5, h6 {
         display: block;
     }
     
+    .hero-content {
+        padding: 2rem;
+        max-width: 90%;
+    }
+    
+    .hero-logo-img {
+        max-width: 140px;
+    }
+    
     .brand-name {
-        font-size: 2.5rem;
+        font-size: 2.8rem;
     }
     
     .tagline {
         font-size: 1.1rem;
+    }
+    
+    .cta-container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 250px;
     }
     
     .section-title {
@@ -767,8 +860,16 @@ h1, h2, h3, h4, h5, h6 {
         padding: 0 15px;
     }
     
+    .hero-content {
+        padding: 5rem 1.5rem 1.5rem;
+    }
+    
+    .hero-logo-img {
+        max-width: 120px;
+    }
+    
     .brand-name {
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
     
     .products-grid {
@@ -996,4 +1097,24 @@ h1, h2, h3, h4, h5, h6 {
     .product-info h3 {
         font-size: 1.1rem;
     }
+}
+
+/* Highlighted Navigation Button */
+.highlight-btn {
+    background-color: var(--sage-green);
+    color: var(--white) !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.highlight-btn:hover {
+    background-color: var(--forest-green);
+    color: var(--white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.highlight-btn::after {
+    display: none;
 }
